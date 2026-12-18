@@ -26,16 +26,19 @@
       --text-2: #cbd5e1;
       --muted: #8ea0bc;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --green: #10b981;
+      --green-bright: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.18);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.18);
       --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.15);
+      --rose-soft: rgba(251, 113, 133, 0.18);
       --purple: #a78bfa;
-      --rest: #64748b;
-      --rest-soft: rgba(100, 116, 139, 0.18);
+      --rest: #818cf8;
+      --rest-solid: #6366f1;
+      --rest-soft: rgba(99, 102, 241, 0.18);
       --radius: 16px;
       --radius-sm: 11px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -211,8 +214,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: linear-gradient(145deg, rgba(52, 211, 153, 0.14), rgba(16, 185, 129, 0.06));
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.06));
+      border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: var(--radius);
       padding: 13px 14px;
       margin-bottom: 12px;
@@ -256,8 +259,8 @@
     }
 
     .btn-green {
-      background: var(--green);
-      color: #052e16;
+      background: var(--green-bright);
+      color: #022c22;
     }
 
     .btn-ghost {
@@ -274,7 +277,7 @@
 
     .btn-danger {
       background: var(--rose-soft);
-      border: 1px solid rgba(251, 113, 133, 0.35);
+      border: 1px solid rgba(251, 113, 133, 0.4);
       color: var(--rose);
     }
 
@@ -370,41 +373,62 @@
       margin-top: 2px;
     }
 
-    .day-dot.full { background: var(--green); }
+    .day-dot.full { background: var(--green-bright); }
     .day-dot.partial { background: var(--accent); }
     .day-dot.warn { background: var(--amber); }
     .day-dot.penalty { background: var(--rose); }
 
-    /* Cards */
+    /* High-Contrast Habit Cards */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 10px;
-      transition: border-color 0.15s;
+      margin-bottom: 11px;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
-    .card.status-hit, .card.status-bounce {
-      border-color: rgba(52, 211, 153, 0.45);
+    .card.status-hit {
+      border-color: rgba(16, 185, 129, 0.65);
+      border-left: 5px solid var(--green-bright);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20) 0%, rgba(15, 29, 44, 0.96) 72%);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14) inset;
     }
 
     .card.status-bounce {
-      border-color: rgba(245, 158, 11, 0.6);
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.08), var(--surface));
+      border-color: rgba(245, 158, 11, 0.78);
+      border-left: 5px solid var(--amber-bright);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(28, 25, 36, 0.96) 75%);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.16) inset;
     }
 
     .card.status-bounce_pending {
-      border-color: rgba(245, 158, 11, 0.5);
+      border-color: rgba(245, 158, 11, 0.65);
+      border-left: 5px solid var(--amber);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.10) 0%, var(--surface) 65%);
     }
 
     .card.status-penalty {
-      border-color: rgba(251, 113, 133, 0.45);
+      border-color: rgba(251, 113, 133, 0.65);
+      border-left: 5px solid var(--rose);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.16) 0%, var(--surface) 75%);
     }
 
     .card.status-rest {
-      border-color: rgba(100, 116, 139, 0.35);
-      opacity: 0.86;
+      border: 1.5px dashed rgba(129, 140, 248, 0.75);
+      border-left: 5px solid var(--rest);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.11) 0px,
+        rgba(99, 102, 241, 0.11) 9px,
+        rgba(17, 26, 46, 0.94) 9px,
+        rgba(17, 26, 46, 0.94) 18px
+      );
+    }
+
+    .card.status-rest .card-controls {
+      opacity: 0.62;
     }
 
     .card-top {
@@ -427,16 +451,23 @@
     }
 
     .card-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
       color: var(--text);
+      letter-spacing: -0.01em;
     }
+
+    .card.status-hit .card-title { color: #ecfdf5; }
+    .card.status-rest .card-title { color: #e0e7ff; }
 
     .card-sub {
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
     }
+
+    .card.status-hit .card-sub { color: #a7f3d0; }
+    .card.status-rest .card-sub { color: #c7d2fe; }
 
     .card-right {
       display: flex;
@@ -445,39 +476,73 @@
       flex-shrink: 0;
     }
 
+    /* High-Contrast Status Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
+      letter-spacing: 0.01em;
     }
 
-    .badge-hit { background: var(--green-soft); color: var(--green); }
-    .badge-bounce { background: var(--amber-soft); color: #fbbf24; }
-    .badge-warn { background: var(--amber-soft); color: #fbbf24; }
-    .badge-penalty { background: var(--rose-soft); color: var(--rose); }
-    .badge-rest { background: var(--rest-soft); color: #cbd5e1; }
-    .badge-neutral { background: rgba(148, 163, 184, 0.12); color: var(--muted); }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-hit {
+      background: var(--green-bright);
+      color: #022c22;
+      box-shadow: 0 1px 6px rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bounce {
+      background: var(--amber-bright);
+      color: #271200;
+      box-shadow: 0 1px 6px rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fcd34d;
+    }
+
+    .badge-penalty {
+      background: var(--rose);
+      color: #3b0712;
+    }
+
+    .badge-rest {
+      background: var(--rest-solid);
+      color: #ffffff;
+      box-shadow: 0 1px 6px rgba(99, 102, 241, 0.4);
+    }
+
+    .badge-neutral {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-2);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     .rest-pill {
-      min-height: 30px;
-      padding: 0 9px;
-      border-radius: 8px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
     .rest-pill.active {
-      background: var(--rest-soft);
-      border-color: #94a3b8;
-      color: var(--text);
+      background: var(--rest-solid);
+      border-color: #a5b4fc;
+      color: #ffffff;
     }
 
     .card-controls {
@@ -493,12 +558,16 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(9, 14, 26, 0.85);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 0 12px;
       height: 44px;
       transition: border-color 0.15s;
+    }
+
+    .card.status-hit .input-wrap {
+      border-color: rgba(52, 211, 153, 0.55);
     }
 
     .input-wrap:focus-within {
@@ -514,7 +583,7 @@
       outline: none;
       color: var(--text);
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0;
     }
 
@@ -532,32 +601,96 @@
       user-select: none;
     }
 
+    /* Quick-Add Buttons & Number Progress Bar */
+    .quick-add-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .quick-add-btn {
+      flex: 1;
+      min-width: 72px;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .quick-add-btn:active {
+      transform: scale(0.96);
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    .card.status-hit .quick-add-btn {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .num-prog-wrap {
+      margin-top: 9px;
+    }
+
+    .num-prog-track {
+      height: 6px;
+      background: rgba(9, 14, 26, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .num-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .num-prog-fill.met {
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
     .check-btn {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(9, 14, 26, 0.8);
+      border: 1.5px solid var(--border);
       color: var(--text-2);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
     }
 
+    .check-btn:active { transform: scale(0.985); }
+
     .check-btn.checked {
-      background: var(--green-soft);
-      border-color: rgba(52, 211, 153, 0.55);
-      color: var(--green);
+      background: var(--green);
+      border-color: var(--green-bright);
+      color: #022c22;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
     }
 
     .check-btn.bounce-checked {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.65);
-      color: #fbbf24;
+      background: var(--amber);
+      border-color: var(--amber-bright);
+      color: #271200;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
     }
 
     .now-btn {
@@ -565,10 +698,10 @@
       padding: 0 14px;
       border-radius: var(--radius-sm);
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       color: var(--accent);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
@@ -583,8 +716,10 @@
       color: var(--muted);
     }
 
+    .card.status-hit .pace-row { color: #d1fae5; }
+
     .streak-line {
-      margin-top: 8px;
+      margin-top: 9px;
       font-size: 11.5px;
       color: var(--muted);
       display: flex;
@@ -592,6 +727,9 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    .card.status-hit .streak-line { color: #a7f3d0; }
+    .card.status-rest .streak-line { color: #c7d2fe; }
 
     /* Section Titles */
     .section-hdr {
@@ -737,13 +875,13 @@
       color: rgba(255,255,255,0.45);
     }
 
-    .hm-cell.hit { background: rgba(52, 211, 153, 0.78); border-color: var(--green); color: #052e16; }
-    .hm-cell.bounce { background: rgba(245, 158, 11, 0.85); border-color: #fbbf24; color: #451a03; }
-    .hm-cell.rest { background: rgba(100, 116, 139, 0.4); border-color: #64748b; color: #e2e8f0; }
+    .hm-cell.hit { background: var(--green); border-color: var(--green-bright); color: #022c22; }
+    .hm-cell.bounce { background: var(--amber); border-color: var(--amber-bright); color: #271200; }
+    .hm-cell.rest { background: var(--rest-solid); border-color: #a5b4fc; color: #ffffff; }
     .hm-cell.miss { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.25); color: var(--muted); }
-    .hm-cell.penalty { background: rgba(251, 113, 133, 0.65); border-color: var(--rose); color: #fff1f2; }
-    .hm-cell.pending, .hm-cell.bounce_pending { border-style: dashed; border-color: rgba(56, 189, 248, 0.4); }
-    .hm-cell.inactive { opacity: 0.3; }
+    .hm-cell.penalty { background: rgba(251, 113, 133, 0.78); border-color: var(--rose); color: #fff1f2; }
+    .hm-cell.pending, .hm-cell.bounce_pending { border-style: dashed; border-color: rgba(56, 189, 248, 0.45); }
+    .hm-cell.inactive { opacity: 0.28; }
 
     /* HYSA Checklist */
     .hysa-summary-grid {
@@ -801,9 +939,10 @@
     }
 
     .transfer-check.done {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
+      background: var(--green);
+      border-color: var(--green-bright);
+      color: #022c22;
+      font-weight: 900;
     }
 
     /* Settings */
@@ -890,9 +1029,9 @@
     }
 
     .dow-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--rest-solid);
+      border-color: #a5b4fc;
+      color: #ffffff;
     }
 
     /* Bottom Navigation */
@@ -1085,7 +1224,7 @@
         <span>Charts</span>
       </button>
       <button type="button" class="nav-btn" data-action="switch-tab" data-tab="settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         <span>Settings</span>
       </button>
     </div>
@@ -1109,6 +1248,8 @@
   (() => {
     'use strict';
 
+    const APP_VERSION = '2.0';
+    // Keep exact v1 storage key so existing phone logs load seamlessly
     const STORAGE_KEY = 'anchor_v1_state';
     const LEGACY_KEYS = ['pulsetrack_v4_state', 'pulsetrack_v3_state'];
     const DOW_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -1202,7 +1343,6 @@
       const target = timeToMins(h.target);
       if (logged === null || target === null) return { logged: false, hit: false, inLeeway: false };
       const evening = isEveningHabit(h);
-      // Noon pivot (720) for evening targets so 00:15 AM = 1455 > 1350 (22:30)
       const norm = (m) => (evening ? (m < 720 ? m + 1440 : m) : m);
       const lNorm = norm(logged);
       const tNorm = norm(target);
@@ -1214,10 +1354,20 @@
       return { logged: true, hit: false, inLeeway: false, lateBy: lNorm - (tNorm + grace), grace };
     }
 
-    // ---------------- Default State ----------------
+    function parseQuickAdds(input) {
+      if (Array.isArray(input)) {
+        return input.map(Number).filter((n) => Number.isFinite(n) && n > 0);
+      }
+      if (typeof input === 'string') {
+        return input.split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
+      }
+      return [];
+    }
+
+    // ---------------- Default State (v2) ----------------
     function makeDefaultState() {
       return {
-        version: 1,
+        version: 2,
         settings: {
           appName: 'Anchor',
           startDate: '2026-12-15',
@@ -1234,7 +1384,7 @@
             name: 'Morning Workout',
             type: 'checkbox',
             points: 14,
-            scheduledRestDays: [0, 3, 6],
+            scheduledRestDays: [],
             createdAt: '2026-12-15',
             archived: false
           },
@@ -1279,6 +1429,7 @@
             type: 'number',
             target: 8000,
             unit: 'steps',
+            quickAdds: [],
             points: 2,
             scheduledRestDays: [],
             createdAt: '2026-12-15',
@@ -1290,6 +1441,7 @@
             type: 'number',
             target: 80,
             unit: 'oz',
+            quickAdds: [8, 12, 24],
             points: 2,
             scheduledRestDays: [],
             createdAt: '2026-12-15',
@@ -1312,9 +1464,11 @@
       };
     }
 
+    // ---------------- Seamless v1 -> v2 Migration ----------------
     function normalizeState(raw) {
       const def = makeDefaultState();
-      if (!raw || typeof raw !== 'object') return def;
+      if (!raw || typeof raw !== 'object') return { state: def, migrated: false };
+      const prevVersion = Number(raw.version) || 1;
       const s = { ...def.settings, ...(raw.settings || {}) };
       if (!s.appName || !String(s.appName).trim()) s.appName = 'Anchor';
       s.targetWeight = Number(s.targetWeight) || 151.8;
@@ -1331,6 +1485,7 @@
         type: ['checkbox', 'number', 'time', 'weight'].includes(h.type) ? h.type : 'checkbox',
         target: h.target !== undefined ? h.target : (h.type === 'number' ? 1 : h.type === 'time' ? '06:00' : null),
         unit: h.unit || (h.type === 'weight' ? 'lbs' : ''),
+        quickAdds: h.type === 'number' ? parseQuickAdds(h.quickAdds) : [],
         timeMode: h.timeMode || (h.type === 'time' && timeToMins(h.target) >= 1080 ? 'evening' : 'morning'),
         dailyLeeway: h.type === 'time' ? Math.max(0, Number(h.dailyLeeway ?? 15)) : 0,
         weekendBuffer: h.type === 'time' ? Math.max(0, Number(h.weekendBuffer ?? 30)) : 0,
@@ -1341,22 +1496,60 @@
         system: Boolean(h.system)
       })) : def.habits;
 
-      const logs = (raw.logs && typeof raw.logs === 'object') ? raw.logs : {};
-      const transfers = (raw.transfers && typeof raw.transfers === 'object') ? raw.transfers : {};
-      return { version: 1, settings: s, habits, logs, transfers };
+      const logs = (raw.logs && typeof raw.logs === 'object') ? JSON.parse(JSON.stringify(raw.logs)) : {};
+      const transfers = (raw.transfers && typeof raw.transfers === 'object') ? JSON.parse(JSON.stringify(raw.transfers)) : {};
+      let migrated = false;
+
+      // Migrate v1 -> v2 without altering any previously logged days
+      if (prevVersion < 2) {
+        const workoutH = habits.find((h) => h.id === 'workout');
+        if (workoutH && Array.isArray(workoutH.scheduledRestDays) && workoutH.scheduledRestDays.length > 0) {
+          const oldRestDays = [...workoutH.scheduledRestDays];
+          const today = todayStr();
+          const startD = workoutH.createdAt > s.startDate ? workoutH.createdAt : s.startDate;
+          const span = diffDays(startD, today);
+          // Preserve past default rest days as explicit manual rest days so past scores & streaks stay 100% unchanged
+          for (let i = 0; i < span; i++) {
+            const dStr = addDays(startD, i);
+            if (oldRestDays.includes(dayOfWeek(dStr))) {
+              if (!logs[dStr]) logs[dStr] = { weight: null, values: {}, rest: {} };
+              if (!logs[dStr].values) logs[dStr].values = {};
+              if (!logs[dStr].rest) logs[dStr].rest = {};
+              if (!logs[dStr].values[workoutH.id] && !logs[dStr].rest[workoutH.id]) {
+                logs[dStr].rest[workoutH.id] = true;
+              }
+            }
+          }
+          // Clear default scheduled rest days so Morning Workout uses manual Rest button going forward
+          workoutH.scheduledRestDays = [];
+        }
+
+        const waterH = habits.find((h) => h.id === 'water');
+        if (waterH && waterH.type === 'number' && (!waterH.quickAdds || waterH.quickAdds.length === 0)) {
+          waterH.quickAdds = [8, 12, 24];
+        }
+        migrated = true;
+      }
+
+      return { state: { version: 2, settings: s, habits, logs, transfers }, migrated };
     }
 
     function loadState() {
       let raw = safeGet(STORAGE_KEY);
+      let fromLegacy = false;
       if (!raw) {
         for (const k of LEGACY_KEYS) {
           const found = safeGet(k);
-          if (found) { raw = found; break; }
+          if (found) { raw = found; fromLegacy = true; break; }
         }
       }
       if (!raw) return makeDefaultState();
       try {
-        return normalizeState(JSON.parse(raw));
+        const res = normalizeState(JSON.parse(raw));
+        if (res.migrated || fromLegacy) {
+          safeSet(STORAGE_KEY, JSON.stringify(res.state));
+        }
+        return res.state;
       } catch (e) {
         return makeDefaultState();
       }
@@ -1373,8 +1566,8 @@
     let weightRange = '30'; // '14' | '30' | '90' | 'all'
     let showAvgLine = true;
     let inspectedWeightDate = null;
-    let inspectedSleepDate = null;
-    let inspectedNumberBar = {}; // habitId -> dateStr
+    let inspectedSleepNight = null; // nightDate (Bedtime date; Wake-Up is nightDate + 1)
+    let inspectedNumberBar = {};
     let editingHabitId = null;
     let storagePersisted = null;
     let deferredInstallPrompt = null;
@@ -1431,16 +1624,15 @@
       if (selectedDate > maxDate) maxDate = selectedDate;
       if (logDates.length && logDates[logDates.length - 1] > maxDate) maxDate = logDates[logDates.length - 1];
 
-      // Build ordered date list
       const totalSpan = diffDays(minDate, maxDate);
       const allDates = [];
       for (let i = 0; i <= totalSpan; i++) {
         allDates.push(addDays(minDate, i));
       }
 
-      const dayResults = {}; // dateStr -> { earned, maxPossible, hasPenalty, hasBouncePending, habits: { [id]: evalObj } }
-      const habitStreaks = {}; // habitId -> current streak as of today
-      const months = {}; // YYYY-MM -> { rawPts, cappedPts, activeDays }
+      const dayResults = {};
+      const habitStreaks = {};
+      const months = {};
 
       for (const d of allDates) {
         dayResults[d] = { earned: 0, maxPossible: 0, hasPenalty: false, hasBouncePending: false, hitCount: 0, activeCount: 0, habits: {} };
@@ -1465,7 +1657,6 @@
             continue;
           }
 
-          // If archived and not logged on this date, skip scoring on dates after today or leave historical logs intact
           const hasExplicitLog = h.type === 'weight'
             ? (log.weight !== null && log.weight !== '' && Number(log.weight) > 0)
             : (log.values && log.values[h.id] !== undefined && log.values[h.id] !== '' && log.values[h.id] !== false && log.values[h.id] !== null);
@@ -1503,7 +1694,6 @@
           if (isManualRest || (isSchedRest && !rawHit)) {
             status = 'rest';
             earned = 0;
-            // Rest bridges: prevMissed and streak unchanged
           } else if (rawHit) {
             dr.activeCount += 1;
             dr.hitCount += 1;
@@ -1521,7 +1711,6 @@
             dr.activeCount += 1;
             dr.maxPossible += prevMissed ? Math.round(h.points * 1.5) : h.points;
             if (d >= today) {
-              // Never deduct prematurely on today or future dates
               if (prevMissed) {
                 status = 'bounce_pending';
                 dr.hasBouncePending = true;
@@ -1530,7 +1719,6 @@
               }
               earned = 0;
             } else {
-              // Past missed active day
               if (prevMissed) {
                 status = 'penalty';
                 earned = -Math.round(h.points * 0.5);
@@ -1563,7 +1751,6 @@
         habitStreaks[h.id] = streakAtToday;
       }
 
-      // Compute capped monthly totals & all-time total
       let totalAllTimePts = 0;
       const currentMK = monthKey(today);
       const monthKeys = Object.keys(months).sort();
@@ -1575,7 +1762,6 @@
         totalAllTimePts += capped;
       }
 
-      // Pending completed months for HYSA transfer
       const pendingTransfers = monthKeys
         .filter((mk) => mk < currentMK && months[mk].cappedPts > 0 && !(state.transfers[mk] && state.transfers[mk].completed))
         .map((mk) => ({ mk, pts: months[mk].cappedPts, dollars: months[mk].dollars }));
@@ -1609,8 +1795,7 @@
     // ---------------- Header & Summary Surgical Update ----------------
     function updateHeaderAndSummary() {
       const s = state.settings;
-      const titleEl = document.getElementById('appTitle');
-      titleEl.textContent = s.appName;
+      document.getElementById('appTitle').textContent = s.appName;
       document.title = s.appName;
 
       const viewMK = monthKey(selectedDate);
@@ -1639,32 +1824,35 @@
       }
       switch (ev.status) {
         case 'hit':
-          if (ev.inLeeway) return { text: 'In leeway (+' + ev.earned + ' pts)', cls: 'badge-hit' };
-          return { text: '+' + ev.earned + ' pts', cls: 'badge-hit' };
+          if (ev.inLeeway) return { text: '✓ Leeway +' + ev.earned, cls: 'badge-hit' };
+          return { text: '✓ DONE +' + ev.earned, cls: 'badge-hit' };
         case 'bounce':
-          if (ev.inLeeway) return { text: '1.5× Leeway (+' + ev.earned + ')', cls: 'badge-bounce' };
-          return { text: 'BOUNCE BACK +' + ev.earned, cls: 'badge-bounce' };
+          if (ev.inLeeway) return { text: '★ 1.5× Leeway +' + ev.earned, cls: 'badge-bounce' };
+          return { text: '★ BOUNCE +' + ev.earned, cls: 'badge-bounce' };
         case 'bounce_pending':
-          return { text: 'BOUNCE BACK 1.5× (+' + ev.bouncePts + ')', cls: 'badge-warn' };
+          return { text: 'BOUNCE 1.5× (+' + ev.bouncePts + ')', cls: 'badge-warn' };
         case 'rest':
-          return { text: ev.isManualRest ? 'Rest Day' : 'Sched Rest', cls: 'badge-rest' };
+          return { text: ev.isManualRest ? 'REST DAY' : 'SCHED REST', cls: 'badge-rest' };
         case 'miss':
           return { text: 'Missed (0 pts)', cls: 'badge-neutral' };
         case 'penalty':
-          return { text: '2nd Miss (' + ev.earned + ' pts)', cls: 'badge-penalty' };
+          return { text: '2nd Miss (' + ev.earned + ')', cls: 'badge-penalty' };
         default:
           return { text: '+' + h.points + ' pts', cls: 'badge-neutral' };
       }
     }
 
     function habitSubText(h, dateStr, ev) {
+      if (ev && ev.status === 'rest') {
+        return 'Paused for today · Streak & Never Miss Twice protected';
+      }
       if (h.type === 'checkbox') {
         if (ev && ev.status === 'bounce_pending') return 'Missed last active day · -' + ev.penaltyPts + ' pts if missed again';
         if (h.scheduledRestDays && h.scheduledRestDays.length) {
           const restNames = h.scheduledRestDays.map((d) => DOW_LABELS[d]).join('/');
-          return 'Rest days: ' + restNames + (ev && ev.isSchedRest ? ' · Active bonus if completed' : '');
+          return 'Scheduled rest: ' + restNames;
         }
-        return 'Daily checkbox habit';
+        return 'Tap Rest anytime you take an off day';
       }
       if (h.type === 'time') {
         const daily = Number(h.dailyLeeway) || 0;
@@ -1704,7 +1892,6 @@
 
       let html = '';
 
-      // HYSA Transfer Reminder Banner (for completed months)
       if (computed.pendingTransfers.length > 0) {
         const latest = computed.pendingTransfers[computed.pendingTransfers.length - 1];
         const totalPendingDollars = computed.pendingTransfers.reduce((a, b) => a + b.dollars, 0);
@@ -1728,7 +1915,6 @@
           </div>`;
       }
 
-      // Date Navigation
       const earnedLabel = (dr.earned >= 0 ? '+' : '') + dr.earned + ' pts' + (dr.maxPossible > 0 ? ' of ' + dr.maxPossible : '');
       html += `
         <div class="date-bar">
@@ -1740,7 +1926,6 @@
           <button type="button" class="date-nav-btn" data-action="shift-date" data-delta="1" aria-label="Next day">›</button>
         </div>`;
 
-      // 7-Day Quick Date Strip (centered around today or selectedDate)
       const stripAnchor = selectedDate > computed.today ? selectedDate : computed.today;
       html += '<div class="day-strip">';
       for (let i = -6; i <= 0; i++) {
@@ -1764,18 +1949,16 @@
       }
       html += '</div>';
 
-      // Pre-start gentle notice if viewing before Dec 15
       if (selectedDate < s.startDate) {
         html += `
-          <div class="card" style="border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.06);">
+          <div class="card" style="border-color:rgba(56,189,248,0.4);border-left-color:var(--accent);background:rgba(56,189,248,0.06);">
             <div style="font-size:13px;font-weight:700;color:var(--accent);">Pre-Launch · Starts ${formatShortDate(s.startDate)}</div>
             <div style="font-size:12.5px;color:var(--text-2);margin-top:3px;">
-              Your point scoring and 0.75%/wk weight pace curve officially kick off on <strong>${formatNiceDate(s.startDate)}</strong>. You can still inspect or tweak targets in Settings anytime.
+              Your point scoring and ${s.weeklyTaperPct}%/wk weight pace curve officially kick off on <strong>${formatNiceDate(s.startDate)}</strong>.
             </div>
           </div>`;
       }
 
-      // Render Habit Cards (put Daily Weigh-In at top for morning flow, then the rest in configured order)
       const weighHabit = activeHabits.find((h) => h.type === 'weight');
       const otherHabits = activeHabits.filter((h) => h.type !== 'weight');
       const orderedCards = weighHabit ? [weighHabit, ...otherHabits] : otherHabits;
@@ -1803,7 +1986,7 @@
           const isChecked = Boolean(log.values && log.values[h.id]);
           const btnCls = 'check-btn' + (isChecked ? (ev.status === 'bounce' ? ' bounce-checked' : ' checked') : '');
           const label = isChecked
-            ? (ev.status === 'bounce' ? '✓ Bounced Back! (+' + ev.earned + ' pts)' : '✓ Completed (+' + ev.earned + ' pts)')
+            ? (ev.status === 'bounce' ? '★ Bounced Back! (+' + ev.earned + ' pts)' : '✓ Completed (+' + ev.earned + ' pts)')
             : (ev.status === 'bounce_pending' ? 'Tap to Bounce Back (+' + ev.bouncePts + ' pts)' : 'Mark Completed');
           controlsHtml = `
             <button type="button" class="${btnCls}" data-action="toggle-check" data-habit-id="${h.id}">
@@ -1811,12 +1994,30 @@
             </button>`;
         } else if (h.type === 'number') {
           const nVal = (log.values && log.values[h.id] !== undefined && log.values[h.id] !== null) ? log.values[h.id] : '';
+          const numNow = Number(nVal) || 0;
+          const pct = Math.min(100, Math.round((numNow / (Number(h.target) || 1)) * 100));
+          const met = numNow >= (Number(h.target) || 1);
           controlsHtml = `
             <div class="input-wrap">
               <input type="number" inputmode="numeric" step="any" min="0"
                 placeholder="Target ${Number(h.target).toLocaleString()}" value="${escapeHtml(nVal)}"
                 data-action="input-number" data-habit-id="${h.id}" aria-label="${escapeHtml(h.name)}" />
               ${h.unit ? `<span class="input-unit">${escapeHtml(h.unit)}</span>` : ''}
+            </div>`;
+
+          let quickBtns = '';
+          if (Array.isArray(h.quickAdds) && h.quickAdds.length > 0) {
+            quickBtns = `<div class="quick-add-row">` + h.quickAdds.map((amt) => `
+              <button type="button" class="quick-add-btn" data-action="quick-add-number" data-habit-id="${h.id}" data-amount="${amt}">
+                +${amt}${h.unit ? ' ' + escapeHtml(h.unit) : ''}
+              </button>`).join('') + `</div>`;
+          }
+          extraHtml = `
+            ${quickBtns}
+            <div class="num-prog-wrap">
+              <div class="num-prog-track">
+                <div class="num-prog-fill ${met ? 'met' : ''}" data-num-prog="${h.id}" style="width:${pct}%"></div>
+              </div>
             </div>`;
         } else if (h.type === 'time') {
           const tVal = (log.values && log.values[h.id]) ? log.values[h.id] : '';
@@ -1828,6 +2029,7 @@
             <button type="button" class="now-btn" data-action="set-time-now" data-habit-id="${h.id}">Now</button>`;
         }
 
+        const restLabel = ev.isManualRest ? 'Rest ✓' : 'Rest';
         const streakText = ev.streak > 0 ? 'Streak: ' + ev.streak + 'd' : 'No active streak';
         html += `
           <div class="${cardCls}" data-habit-card="${h.id}">
@@ -1840,7 +2042,7 @@
               </div>
               <div class="card-right">
                 <span class="badge ${badge.cls}" data-habit-badge="${h.id}">${escapeHtml(badge.text)}</span>
-                <button type="button" class="rest-pill ${ev.isManualRest ? 'active' : ''}" data-action="toggle-rest" data-habit-id="${h.id}" title="Mark as Rest / Holiday">Rest</button>
+                <button type="button" class="rest-pill ${ev.isManualRest ? 'active' : ''}" data-action="toggle-rest" data-habit-id="${h.id}" title="Mark as Rest / Holiday">${restLabel}</button>
               </div>
             </div>
             <div class="card-controls">${controlsHtml}</div>
@@ -1865,14 +2067,14 @@
         const diff = Number(wVal) - pace;
         const absDiff = Math.abs(diff).toFixed(1);
         const statusHtml = diff <= 0.05
-          ? `<span style="color:var(--green);font-weight:700;">${absDiff} lbs ahead of pace</span>`
-          : `<span style="color:var(--amber);font-weight:700;">+${absDiff} lbs above pace</span>`;
+          ? `<span style="color:var(--green-bright);font-weight:800;">${absDiff} lbs ahead of pace</span>`
+          : `<span style="color:var(--amber-bright);font-weight:800;">+${absDiff} lbs above pace</span>`;
         return `<span>On-track pace: <strong>${pace.toFixed(1)} lbs</strong></span>${statusHtml}`;
       }
       return `<span>On-track pace today: <strong>${pace.toFixed(1)} lbs</strong> (Goal: ${state.settings.targetWeight} lbs)</span>`;
     }
 
-    // Surgical update so typing NEVER drops keyboard focus
+    // Surgical DOM update — keeps mobile keyboard focus rock-steady while typing
     function updateTodayDynamicUI() {
       updateHeaderAndSummary();
       const dr = computed.dayResults[selectedDate] || { earned: 0, maxPossible: 0, habits: {} };
@@ -1898,14 +2100,27 @@
         if (subEl) subEl.textContent = habitSubText(h, selectedDate, ev);
         const streakEl = card.querySelector(`[data-habit-streak="${h.id}"]`);
         if (streakEl) streakEl.textContent = ev.streak > 0 ? 'Streak: ' + ev.streak + 'd' : 'No active streak';
+        const restBtn = card.querySelector(`[data-action="toggle-rest"][data-habit-id="${h.id}"]`);
+        if (restBtn) {
+          restBtn.classList.toggle('active', Boolean(ev.isManualRest));
+          restBtn.textContent = ev.isManualRest ? 'Rest ✓' : 'Rest';
+        }
 
         if (h.type === 'weight') {
           const pr = document.getElementById('weightPaceRow');
           if (pr) pr.innerHTML = renderWeightPaceText(selectedDate, log.weight);
+        } else if (h.type === 'number') {
+          const progEl = card.querySelector(`[data-num-prog="${h.id}"]`);
+          if (progEl) {
+            const numNow = Number(log.values?.[h.id]) || 0;
+            const target = Number(h.target) || 1;
+            const pct = Math.min(100, Math.round((numNow / target) * 100));
+            progEl.style.width = pct + '%';
+            progEl.classList.toggle('met', numNow >= target);
+          }
         }
       }
 
-      // Update dot on date strip
       const dot = document.querySelector(`[data-dot-date="${selectedDate}"]`);
       if (dot) {
         let dotCls = '';
@@ -1938,11 +2153,9 @@
       const s = state.settings;
       const est = estimateGoalDate(anchorW);
 
-      let headerSub = `0.75%/wk taper → ${s.targetWeight} lbs`;
+      let headerSub = `${s.weeklyTaperPct}%/wk taper → ${s.targetWeight} lbs`;
       if (anchorW && est) {
         headerSub = `Start ${anchorW.toFixed(1)} → ${s.targetWeight} lbs · Est. ${formatShortMonth(monthKey(est.date))}`;
-      } else {
-        headerSub = `${s.weeklyTaperPct}%/wk taper → ${s.targetWeight} lbs`;
       }
 
       let body = '';
@@ -1950,7 +2163,7 @@
         body = `
           <div class="empty-box">
             <div style="font-weight:700;color:var(--text);margin-bottom:4px;">Ready for Your First Morning Weigh-In</div>
-            Log your weight on <strong>${formatNiceDate(s.startDate)}</strong> and Anchor will automatically plot your recorded weight against your ${s.weeklyTaperPct}%/wk on-track pace curve down to <strong>${s.targetWeight} lbs</strong>.
+            Log your weight and Anchor will automatically plot your recorded weight against your ${s.weeklyTaperPct}%/wk on-track pace curve down to <strong>${s.targetWeight} lbs</strong>.
           </div>`;
       } else {
         const allWeightDates = Object.keys(state.logs)
@@ -1967,7 +2180,6 @@
         } else if (allWeightDates.length && allWeightDates[0] < startD) {
           startD = allWeightDates[0];
         }
-        // Ensure at least 7 days plotted so the pace curve is clearly visible on Day 1
         let plotEnd = endD;
         if (diffDays(startD, plotEnd) < 6) plotEnd = addDays(startD, 6);
 
@@ -1975,7 +2187,6 @@
         const dates = [];
         for (let i = 0; i <= spanDays; i++) dates.push(addDays(startD, i));
 
-        // 7-day rolling average
         const avgMap = {};
         for (const d of dates) {
           const vals = [];
@@ -2001,22 +2212,19 @@
             if (lw < minY) minY = lw;
             if (lw > maxY) maxY = lw;
           }
-          if (avgMap[d] !== undefined) {
-            avgPoints.push({ d, idx, w: avgMap[d] });
-          }
+          if (avgMap[d] !== undefined) avgPoints.push({ d, idx, w: avgMap[d] });
         });
 
         const padY = Math.max(1.5, (maxY - minY) * 0.18);
         minY = Math.floor((minY - padY) * 2) / 2;
         maxY = Math.ceil((maxY + padY) * 2) / 2;
-        if (maxY - minY < 4) { maxY = minY + 4; }
+        if (maxY - minY < 4) maxY = minY + 4;
 
         const W = 480, H = 220, padL = 46, padR = 18, padT = 16, padB = 30;
         const cw = W - padL - padR, ch = H - padT - padB;
         const xOf = (idx) => padL + (dates.length > 1 ? (idx / (dates.length - 1)) * cw : cw / 2);
         const yOf = (val) => padT + ((maxY - val) / (maxY - minY)) * ch;
 
-        // Default inspected date = latest actual weigh-in
         const inspectD = (inspectedWeightDate && dates.includes(inspectedWeightDate))
           ? inspectedWeightDate
           : (actualPoints.length ? actualPoints[actualPoints.length - 1].d : dates[0]);
@@ -2026,12 +2234,11 @@
         let inspectHtml = `<span><strong>${formatShortDate(inspectD)}</strong> · Pace: ${insPace.toFixed(1)} lbs</span>`;
         if (insLogW !== null) {
           const diff = insLogW - insPace;
-          const dColor = diff <= 0.05 ? 'var(--green)' : 'var(--amber)';
+          const dColor = diff <= 0.05 ? 'var(--green-bright)' : 'var(--amber-bright)';
           const dLabel = diff <= 0.05 ? Math.abs(diff).toFixed(1) + ' lbs ahead' : '+' + diff.toFixed(1) + ' lbs above';
-          inspectHtml = `<span><strong>${formatShortDate(inspectD)}</strong> · Actual: <strong>${insLogW.toFixed(1)} lbs</strong> · Pace: ${insPace.toFixed(1)}</span><span style="color:${dColor};font-weight:700;">${dLabel}</span>`;
+          inspectHtml = `<span><strong>${formatShortDate(inspectD)}</strong> · Actual: <strong>${insLogW.toFixed(1)} lbs</strong> · Pace: ${insPace.toFixed(1)}</span><span style="color:${dColor};font-weight:800;">${dLabel}</span>`;
         }
 
-        // Gridlines (4 horizontal)
         let gridSvg = '';
         for (let g = 0; g <= 3; g++) {
           const val = minY + ((maxY - minY) * g) / 3;
@@ -2040,7 +2247,6 @@
           gridSvg += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#8ea0bc" font-size="11">${val.toFixed(1)}</text>`;
         }
 
-        // X labels (start, mid, end)
         const xIdxs = dates.length <= 2 ? [0, dates.length - 1] : [0, Math.floor((dates.length - 1) / 2), dates.length - 1];
         let xLabelSvg = '';
         for (const xi of xIdxs) {
@@ -2162,11 +2368,11 @@
           <div class="hysa-summary-grid">
             <div class="hysa-stat">
               <div class="hysa-stat-label">Transferred</div>
-              <div class="hysa-stat-val" style="color:var(--green);">$${transferredDollars.toFixed(2)}</div>
+              <div class="hysa-stat-val" style="color:var(--green-bright);">$${transferredDollars.toFixed(2)}</div>
             </div>
             <div class="hysa-stat">
               <div class="hysa-stat-label">Pending</div>
-              <div class="hysa-stat-val" style="color:${pendingDollars > 0 ? 'var(--amber)' : 'var(--text-2)'};">$${pendingDollars.toFixed(2)}</div>
+              <div class="hysa-stat-val" style="color:${pendingDollars > 0 ? 'var(--amber-bright)' : 'var(--text-2)'};">$${pendingDollars.toFixed(2)}</div>
             </div>
             <div class="hysa-stat">
               <div class="hysa-stat-label">This Month</div>
@@ -2177,35 +2383,45 @@
         </div>`;
     }
 
+    // FIXED Overnight Sleep Window Chart: pairs Night D Bedtime -> Next Morning (D+1) Wake-Up
     function renderSleepChartCard() {
       const wakeH = state.habits.find((h) => h.id === 'wakeup' && !h.archived);
       const bedH = state.habits.find((h) => h.id === 'bedtime' && !h.archived);
       if (!wakeH && !bedH) return '';
 
-      const dates = [];
-      for (let i = -13; i <= 0; i++) dates.push(addDays(computed.today, i));
+      const hasTonightBed = Boolean(bedH && state.logs[computed.today]?.values?.[bedH.id]);
+      const lastNightStart = hasTonightBed ? computed.today : addDays(computed.today, -1);
 
-      // Timeline runs 20:00 (1200) to 09:00 next day (1980 = 1440 + 540)
-      const minT = 20 * 60; // 8:00 PM
-      const maxT = 33 * 60; // 9:00 AM next day
+      const nights = [];
+      for (let i = -13; i <= 0; i++) {
+        const nightDate = addDays(lastNightStart, i);
+        const wakeDate = addDays(nightDate, 1);
+        nights.push({ nightDate, wakeDate });
+      }
+
+      // Timeline: 20:00 (1200) to 10:00 next day (2040 = 1440 + 600)
+      const minT = 20 * 60;
+      const maxT = 34 * 60;
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-      const toNightTimeline = (hhmm, isBed) => {
+      const toBedTimeline = (hhmm) => {
         const m = timeToMins(hhmm);
         if (m === null) return null;
-        if (isBed) return m < 720 ? m + 1440 : m;
-        return m < 720 ? m + 1440 : m;
+        return m < 720 ? m + 1440 : m; // Post-midnight (00:00–11:59) -> +1440
+      };
+      const toWakeTimeline = (hhmm) => {
+        const m = timeToMins(hhmm);
+        if (m === null) return null;
+        return m < 1080 ? m + 1440 : m; // Next-morning wake-up -> +1440
       };
 
-      const rows = dates.map((d) => {
-        const log = state.logs[d] || { values: {} };
-        const prevLog = state.logs[addDays(d, -1)] || { values: {} };
-        // Pair previous night's bedtime (or same day's bedtime if previous not logged) with this morning's wake-up
-        const wakeStr = wakeH && log.values ? log.values[wakeH.id] : '';
-        const bedStr = bedH && log.values ? log.values[bedH.id] : '';
-        const bedM = toNightTimeline(bedStr, true);
-        const wakeM = toNightTimeline(wakeStr, false);
-        const prevBedStr = bedH && prevLog.values ? prevLog.values[bedH.id] : '';
-        return { d, bedStr, wakeStr, bedM, wakeM, prevBedStr };
+      const rows = nights.map(({ nightDate, wakeDate }) => {
+        const nightLog = state.logs[nightDate] || { values: {} };
+        const wakeLog = state.logs[wakeDate] || { values: {} };
+        const bedStr = bedH && nightLog.values ? nightLog.values[bedH.id] : '';
+        const wakeStr = wakeH && wakeLog.values ? wakeLog.values[wakeH.id] : '';
+        const bedM = toBedTimeline(bedStr);
+        const wakeM = toWakeTimeline(wakeStr);
+        return { nightDate, wakeDate, bedStr, wakeStr, bedM, wakeM };
       });
 
       const hasAny = rows.some((r) => r.bedM !== null || r.wakeM !== null);
@@ -2214,26 +2430,26 @@
           <div class="chart-card">
             <div class="chart-header">
               <div>
-                <div class="chart-title">14-Day Sleep Window</div>
-                <div class="chart-sub">Bedtime & Wake-Up consistency</div>
+                <div class="chart-title">14-Night Sleep Window</div>
+                <div class="chart-sub">Pairs each night's Bedtime with the next morning's Wake-Up</div>
               </div>
             </div>
-            <div class="empty-box">Log your Wake-Up Time and Bedtime to see your 14-day sleep window chart here.</div>
+            <div class="empty-box">Log your Bedtime and next morning's Wake-Up Time to see your overnight sleep bars here.</div>
           </div>`;
       }
 
-      const inspectD = (inspectedSleepDate && dates.includes(inspectedSleepDate))
-        ? inspectedSleepDate
-        : ([...rows].reverse().find((r) => r.bedM !== null || r.wakeM !== null)?.d || dates[dates.length - 1]);
-      const insRow = rows.find((r) => r.d === inspectD);
+      const inspectKey = (inspectedSleepNight && rows.some((r) => r.nightDate === inspectedSleepNight))
+        ? inspectedSleepNight
+        : ([...rows].reverse().find((r) => r.bedM !== null || r.wakeM !== null)?.nightDate || rows[rows.length - 1].nightDate);
+      const insRow = rows.find((r) => r.nightDate === inspectKey);
       let durText = '';
       if (insRow && insRow.bedM !== null && insRow.wakeM !== null && insRow.wakeM > insRow.bedM) {
         const mins = insRow.wakeM - insRow.bedM;
-        durText = ` · ${(mins / 60).toFixed(1)}h`;
+        durText = ` · <strong>${(mins / 60).toFixed(1)}h</strong>`;
       }
-      const inspectHtml = `<span><strong>${formatShortDate(inspectD)}</strong> · Bed: ${formatTime12(insRow?.bedStr)} · Wake: ${formatTime12(insRow?.wakeStr)}${durText}</span>`;
+      const inspectHtml = `<span><strong>${formatShortDate(insRow.nightDate)} → ${formatShortDate(insRow.wakeDate)}</strong> · Bed: ${formatTime12(insRow.bedStr)} · Wake: ${formatTime12(insRow.wakeStr)}${durText}</span>`;
 
-      const W = 480, H = 195, padL = 48, padR = 14, padT = 14, padB = 26;
+      const W = 480, H = 200, padL = 48, padR = 14, padT = 14, padB = 26;
       const cw = W - padL - padR, ch = H - padT - padB;
       const yOf = (t) => padT + ((clamp(t, minT, maxT) - minT) / (maxT - minT)) * ch;
 
@@ -2251,19 +2467,18 @@
         gridSvg += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#8ea0bc" font-size="11">${tk.lbl}</text>`;
       }
 
-      // Target dashed lines
       if (bedH && bedH.target) {
-        const bt = toNightTimeline(bedH.target, true);
+        const bt = toBedTimeline(bedH.target);
         if (bt !== null) {
           const y = yOf(bt).toFixed(1);
-          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#a78bfa" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.7"/>`;
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#a78bfa" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.75"/>`;
         }
       }
       if (wakeH && wakeH.target) {
-        const wt = toNightTimeline(wakeH.target, false);
+        const wt = toWakeTimeline(wakeH.target);
         if (wt !== null) {
           const y = yOf(wt).toFixed(1);
-          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#34d399" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.7"/>`;
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#34d399" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.75"/>`;
         }
       }
 
@@ -2271,40 +2486,41 @@
       let barsSvg = '';
       rows.forEach((r, idx) => {
         const cx = padL + idx * colW + colW / 2;
-        const bw = Math.min(18, colW * 0.54);
-        const isSel = r.d === inspectD;
+        const bw = Math.min(18, colW * 0.56);
+        const isSel = r.nightDate === inspectKey;
         if (r.bedM !== null && r.wakeM !== null && r.wakeM > r.bedM) {
           const y1 = yOf(r.bedM);
           const y2 = yOf(r.wakeM);
-          barsSvg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(4, y2 - y1).toFixed(1)}" rx="5" fill="${isSel ? '#38bdf8' : 'rgba(56,189,248,0.5)'}" stroke="${isSel ? '#e0f2fe' : 'none'}" stroke-width="1.2"/>`;
+          barsSvg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(4, y2 - y1).toFixed(1)}" rx="5" fill="${isSel ? '#38bdf8' : 'rgba(56,189,248,0.55)'}" stroke="${isSel ? '#e0f2fe' : 'none'}" stroke-width="1.4"/>`;
         } else {
-          if (r.bedM !== null) barsSvg += `<circle cx="${cx.toFixed(1)}" cy="${yOf(r.bedM).toFixed(1)}" r="4" fill="#a78bfa"/>`;
-          if (r.wakeM !== null) barsSvg += `<circle cx="${cx.toFixed(1)}" cy="${yOf(r.wakeM).toFixed(1)}" r="4" fill="#34d399"/>`;
+          if (r.bedM !== null) barsSvg += `<circle cx="${cx.toFixed(1)}" cy="${yOf(r.bedM).toFixed(1)}" r="${isSel ? 5 : 4}" fill="#a78bfa"/>`;
+          if (r.wakeM !== null) barsSvg += `<circle cx="${cx.toFixed(1)}" cy="${yOf(r.wakeM).toFixed(1)}" r="${isSel ? 5 : 4}" fill="#34d399"/>`;
         }
         if (idx % 3 === 0 || idx === rows.length - 1) {
-          barsSvg += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#8ea0bc" font-size="10.5">${parseDate(r.d).getDate()}</text>`;
+          const lbl = parseDate(r.nightDate).getDate() + '→' + parseDate(r.wakeDate).getDate();
+          barsSvg += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#8ea0bc" font-size="10">${lbl}</text>`;
         }
-        barsSvg += `<rect x="${(padL + idx * colW).toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${ch}" fill="transparent" style="cursor:pointer;" data-action="inspect-sleep" data-date="${r.d}"/>`;
+        barsSvg += `<rect x="${(padL + idx * colW).toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${ch}" fill="transparent" style="cursor:pointer;" data-action="inspect-sleep" data-date="${r.nightDate}"/>`;
       });
 
       return `
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <div class="chart-title">14-Day Sleep Window</div>
-              <div class="chart-sub">Tap any bar to inspect Bedtime & Wake-Up</div>
+              <div class="chart-title">14-Night Sleep Window</div>
+              <div class="chart-sub">Bedtime (Day N) → Wake-Up (Day N+1) · Tap any bar to inspect</div>
             </div>
           </div>
           <div class="inspect-bar">${inspectHtml}</div>
           <div class="svg-box">
-            <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="14-day sleep window chart">
+            <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="14-night overnight sleep window chart">
               ${gridSvg}
               ${barsSvg}
             </svg>
           </div>
           <div class="legend-row">
             <span class="legend-item"><span class="legend-swatch" style="background:#a78bfa;"></span>Bedtime Goal (${formatTime12(bedH?.target)})</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Wake-Up Goal (${formatTime12(wakeH?.target)})</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Next-Day Wake Goal (${formatTime12(wakeH?.target)})</span>
           </div>
         </div>`;
     }
@@ -2335,9 +2551,9 @@
           </div>
           <div class="heatmap-grid">${cells}</div>
           <div class="legend-row">
-            <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Hit</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Hit</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>1.5× Bounce</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Rest</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Rest</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span>2nd Miss</span>
           </div>
         </div>`;
@@ -2373,8 +2589,8 @@
         const bh = Math.max(it.num > 0 ? 3 : 0, (padT + ch) - y);
         const hit = it.num >= target;
         const isSel = it.d === inspectD;
-        const fill = it.ev?.status === 'bounce' ? '#f59e0b' : hit ? '#34d399' : '#38bdf8';
-        barsSvg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" opacity="${isSel ? 1 : 0.72}" stroke="${isSel ? '#f8fafc' : 'none'}" stroke-width="1.2"/>`;
+        const fill = it.ev?.status === 'bounce' ? '#f59e0b' : hit ? '#10b981' : '#38bdf8';
+        barsSvg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" opacity="${isSel ? 1 : 0.76}" stroke="${isSel ? '#f8fafc' : 'none'}" stroke-width="1.2"/>`;
         if (idx % 3 === 0 || idx === items.length - 1) {
           barsSvg += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#8ea0bc" font-size="10.5">${parseDate(it.d).getDate()}</text>`;
         }
@@ -2392,7 +2608,7 @@
           </div>
           <div class="inspect-bar">
             <span><strong>${formatShortDate(inspectD)}</strong> · ${insItem.num.toLocaleString()} ${escapeHtml(h.unit || '')}</span>
-            <span style="color:${insItem.num >= target ? 'var(--green)' : 'var(--muted)'};font-weight:700;">${insItem.num >= target ? 'Goal Met ✓' : Math.round((insItem.num / target) * 100) + '%'}</span>
+            <span style="color:${insItem.num >= target ? 'var(--green-bright)' : 'var(--muted)'};font-weight:800;">${insItem.num >= target ? 'Goal Met ✓' : Math.round((insItem.num / target) * 100) + '%'}</span>
           </div>
           <div class="svg-box">
             <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(h.name)} 14-day chart">
@@ -2414,13 +2630,18 @@
 
       let habitsHtml = '';
       activeHabits.forEach((h, idx) => {
-        const meta = h.type === 'number'
-          ? `Goal ${Number(h.target).toLocaleString()} ${h.unit || ''}`
-          : h.type === 'time'
-          ? `${formatTime12(h.target)} (+${h.dailyLeeway}m / +${h.weekendBuffer}m wknd)`
-          : h.type === 'weight'
-          ? 'Morning weigh-in'
-          : (h.scheduledRestDays.length ? 'Rest: ' + h.scheduledRestDays.map((d) => DOW_LABELS[d]).join('/') : 'Daily checkbox');
+        let meta = 'Daily checkbox';
+        if (h.type === 'number') {
+          meta = `Goal ${Number(h.target).toLocaleString()} ${h.unit || ''}` + (h.quickAdds?.length ? ` · +${h.quickAdds.join('/+')}` : '');
+        } else if (h.type === 'time') {
+          meta = `${formatTime12(h.target)} (+${h.dailyLeeway}m / +${h.weekendBuffer}m wknd)`;
+        } else if (h.type === 'weight') {
+          meta = 'Morning weigh-in';
+        } else if (h.scheduledRestDays.length) {
+          meta = 'Sched rest: ' + h.scheduledRestDays.map((d) => DOW_LABELS[d]).join('/');
+        } else {
+          meta = 'Manual rest days';
+        }
 
         habitsHtml += `
           <div class="habit-manage-row">
@@ -2507,10 +2728,10 @@
         <div class="section-hdr"><span class="section-title">Data & Backup</span></div>
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <span style="font-size:13px;color:var(--text-2);font-weight:600;">Device Storage Status</span>
+            <span style="font-size:13px;color:var(--text-2);font-weight:600;">Anchor v${APP_VERSION} · Storage</span>
             <span class="badge ${storagePersisted ? 'badge-hit' : 'badge-neutral'}">${persistText}</span>
           </div>
-          <div style="font-size:12px;color:var(--muted);">All logs stay privately on your phone. Export a JSON backup occasionally so you never lose progress if you switch devices.</div>
+          <div style="font-size:12px;color:var(--muted);">All logs stay privately on your phone. Export a JSON backup before major updates or once a month when you do your HYSA transfer.</div>
           <div class="btn-row">
             <button type="button" class="btn-sm btn-ghost" data-action="export-json">Backup JSON</button>
             <button type="button" class="btn-sm btn-ghost" data-action="trigger-import">Restore JSON</button>
@@ -2533,6 +2754,7 @@
             type: 'checkbox',
             target: 1,
             unit: '',
+            quickAdds: [],
             timeMode: 'morning',
             dailyLeeway: 15,
             weekendBuffer: 30,
@@ -2542,6 +2764,7 @@
             archived: false,
             system: false
           };
+      modalDraft.quickAddsText = Array.isArray(modalDraft.quickAdds) ? modalDraft.quickAdds.join(', ') : '';
       renderModalBody();
       document.getElementById('habitModal').classList.add('open');
     }
@@ -2565,6 +2788,10 @@
           <div class="field">
             <label for="mUnit">Unit Label</label>
             <input id="mUnit" type="text" placeholder="e.g. steps, oz, mins" value="${escapeHtml(d.unit ?? '')}" data-action="modal-field" data-field="unit" />
+          </div>
+          <div class="field full">
+            <label for="mQuickAdds">Quick-Add Buttons (comma-separated, optional)</label>
+            <input id="mQuickAdds" type="text" placeholder="e.g. 8, 12, 24" value="${escapeHtml(d.quickAddsText ?? '')}" data-action="modal-field" data-field="quickAddsText" />
           </div>`;
       } else if (d.type === 'time') {
         extraFields = `
@@ -2615,7 +2842,7 @@
           </div>
           ${extraFields}
           <div class="field full">
-            <label>Scheduled Rest Days (won't break streak or trigger Day-2 penalty)</label>
+            <label>Scheduled Rest Days (leave blank to use manual Rest button)</label>
             <div class="dow-row">${dowBtns}</div>
           </div>
         </div>
@@ -2721,6 +2948,21 @@
         log.rest[id] = !log.rest[id];
         saveState();
         renderAll();
+      } else if (action === 'quick-add-number') {
+        const id = el.dataset.habitId;
+        const amt = Number(el.dataset.amount) || 0;
+        const h = state.habits.find((x) => x.id === id);
+        const log = ensureLog(selectedDate);
+        const cur = Number(log.values[id]) || 0;
+        const nextVal = Math.round((cur + amt) * 100) / 100;
+        log.values[id] = nextVal;
+        log.rest[id] = false;
+        saveState();
+        const inputEl = document.querySelector(`input[data-action="input-number"][data-habit-id="${id}"]`);
+        if (inputEl) inputEl.value = nextVal;
+        recomputeAll();
+        updateTodayDynamicUI();
+        showToast(`+${amt}${h?.unit ? ' ' + h.unit : ''} → ${nextVal}${h?.unit ? ' ' + h.unit : ''}`);
       } else if (action === 'set-time-now') {
         const id = el.dataset.habitId;
         const log = ensureLog(selectedDate);
@@ -2757,7 +2999,7 @@
         inspectedWeightDate = el.dataset.date;
         renderAll();
       } else if (action === 'inspect-sleep') {
-        inspectedSleepDate = el.dataset.date;
+        inspectedSleepNight = el.dataset.date;
         renderAll();
       } else if (action === 'inspect-number') {
         inspectedNumberBar[el.dataset.habitId] = el.dataset.date;
@@ -2794,20 +3036,26 @@
           showToast('Please enter a habit name');
           return;
         }
-        modalDraft.name = modalDraft.name.trim();
-        modalDraft.points = Math.max(0, Number(modalDraft.points) || 0);
-        if (modalDraft.type === 'number') {
-          modalDraft.target = Math.max(0, Number(modalDraft.target) || 1);
-          modalDraft.unit = String(modalDraft.unit || '').trim();
-        } else if (modalDraft.type === 'time') {
-          modalDraft.dailyLeeway = Math.max(0, Number(modalDraft.dailyLeeway) || 0);
-          modalDraft.weekendBuffer = Math.max(0, Number(modalDraft.weekendBuffer) || 0);
+        const cleaned = { ...modalDraft };
+        delete cleaned.quickAddsText;
+        cleaned.name = cleaned.name.trim();
+        cleaned.points = Math.max(0, Number(cleaned.points) || 0);
+        if (cleaned.type === 'number') {
+          cleaned.target = Math.max(0, Number(cleaned.target) || 1);
+          cleaned.unit = String(cleaned.unit || '').trim();
+          cleaned.quickAdds = parseQuickAdds(modalDraft.quickAddsText);
+        } else if (cleaned.type === 'time') {
+          cleaned.dailyLeeway = Math.max(0, Number(cleaned.dailyLeeway) || 0);
+          cleaned.weekendBuffer = Math.max(0, Number(cleaned.weekendBuffer) || 0);
+          cleaned.quickAdds = [];
+        } else {
+          cleaned.quickAdds = [];
         }
         if (editingHabitId) {
           const idx = state.habits.findIndex((h) => h.id === editingHabitId);
-          if (idx >= 0) state.habits[idx] = modalDraft;
+          if (idx >= 0) state.habits[idx] = cleaned;
         } else {
-          state.habits.push(modalDraft);
+          state.habits.push(cleaned);
         }
         saveState();
         closeHabitModal();
@@ -2917,7 +3165,8 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            state = normalizeState(parsed);
+            const res = normalizeState(parsed);
+            state = res.state;
             saveState();
             renderAll();
             showToast('Backup restored successfully');
@@ -2934,7 +3183,7 @@
       if (!actEl) return;
       if (actEl.dataset.action === 'modal-type-change' && modalDraft) {
         modalDraft.type = actEl.value;
-        if (modalDraft.type === 'number') { modalDraft.target = 10; modalDraft.unit = ''; }
+        if (modalDraft.type === 'number') { modalDraft.target = 10; modalDraft.unit = ''; modalDraft.quickAddsText = ''; }
         else if (modalDraft.type === 'time') { modalDraft.target = '06:00'; modalDraft.timeMode = 'morning'; modalDraft.dailyLeeway = 15; modalDraft.weekendBuffer = 30; }
         else { modalDraft.target = null; modalDraft.unit = ''; }
         renderModalBody();
@@ -2943,7 +3192,7 @@
       }
     });
 
-    // ---------------- PWA Install & Persistence ----------------
+    // ---------------- PWA Install, Persistence & Seamless SW Refresh ----------------
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -2964,8 +3213,16 @@
     }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
 
